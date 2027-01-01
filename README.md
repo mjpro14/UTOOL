@@ -19,7 +19,7 @@ Get `utool.apk`, `utool-qr.png` and `qr.json` from [Releases](https://github.com
 3. On Android 8.1 or older, connect to the internet if asked, so the device can download a QR reader.
 4. Scan this code and follow the instructions:
 
-![UTOOL provisioning QR code](https://github.com/mjpro14/UTOOL/releases/download/v1/utool-qr.png)
+<img src="https://github.com/mjpro14/UTOOL/releases/download/v1/utool-qr.png" alt="UTOOL provisioning QR code" width="250">
 
 QR code content:
 
