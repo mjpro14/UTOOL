@@ -28,11 +28,11 @@ QR code content:
 {
   "android.app.extra.PROVISIONING_DEVICE_ADMIN_COMPONENT_NAME": "com.utool.dpc/com.utool.dpc.DeviceAdminReceiver",
   "android.app.extra.PROVISIONING_DEVICE_ADMIN_SIGNATURE_CHECKSUM": "Nn3T4T25TBhUljKLFo7yD5pkrXHa2-4QKQNwV05o2a8",
-  "android.app.extra.PROVISIONING_DEVICE_ADMIN_PACKAGE_DOWNLOAD_LOCATION": "https://github.com/mjpro14/UTOOL/releases/download/v2/utool.apk"
+  "android.app.extra.PROVISIONING_DEVICE_ADMIN_PACKAGE_DOWNLOAD_LOCATION": "https://github.com/mjpro14/UTOOL/releases/download/v3/utool.apk"
 }
 ```
 
-This code installs build `v1`. For a newer build, use the `utool-qr.png` from that release.
+This code installs build `v3`. For a newer build, use the `utool-qr.png` from that release.
 
 ### ADB
 
