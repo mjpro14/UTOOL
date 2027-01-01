@@ -29,10 +29,10 @@ You can find various kinds of provisioning methods [here](https://developers.goo
 1. Generate a QR code with the content:
    ```
     {
-    	"android.app.extra.PROVISIONING_DEVICE_ADMIN_COMPONENT_NAME": "com.utool.dpc/com.utool.dpc.DeviceAdminReceiver",
-    	"android.app.extra.PROVISIONING_DEVICE_ADMIN_SIGNATURE_CHECKSUM": "gJD2YwtOiWJHkSMkkIfLRlj-quNqG1fb6v100QmzM9w=",
-    	"android.app.extra.PROVISIONING_DEVICE_ADMIN_PACKAGE_DOWNLOAD_LOCATION": "https://testdpc-latest-apk.appspot.com"
-    }
+  "android.app.extra.PROVISIONING_DEVICE_ADMIN_COMPONENT_NAME": "com.utool.dpc/com.utool.dpc.DeviceAdminReceiver",
+  "android.app.extra.PROVISIONING_DEVICE_ADMIN_SIGNATURE_CHECKSUM": "Nn3T4T25TBhUljKLFo7yD5pkrXHa2-4QKQNwV05o2a8",
+  "android.app.extra.PROVISIONING_DEVICE_ADMIN_PACKAGE_DOWNLOAD_LOCATION": "https://github.com/mjpro14/UTOOL/releases/download/v1/utool.apk"
+}
    ```
    or use this pre-made QR code:  
    ![testdpc_provisioning](qrcode.png)
