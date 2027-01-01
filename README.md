@@ -2,8 +2,7 @@
 
 UTOOL is a custom Android Device Policy Controller (DPC) for managing fully managed devices and work profiles. It supports Android 5.0 Lollipop or later.
 
-UTOOL is a modified version of Google's [Test DPC](https://github.com/googlesamples/android-testdpc). Changes: app name, package ID (`com.utool.dpc`), icon and GitHub Actions build.
-
+UTOOL is a modified version of Google's [Test DPC](https://github.com/googlesamples/android-testdpc).
 ## Download
 
 Get `utool.apk`, `utool-qr.png` and `qr.json` from [Releases](https://github.com/mjpro14/UTOOL/releases).
