@@ -33,6 +33,7 @@ import android.content.pm.PackageManager;
 import android.content.pm.PermissionInfo;
 import android.os.Build.VERSION_CODES;
 import android.os.PersistableBundle;
+import android.provider.Settings;
 import android.util.Log;
 import com.utool.dpc.AddAccountActivity;
 import com.utool.dpc.FinalizeActivity;
@@ -91,6 +92,13 @@ public class PostProvisioningTask {
     PersistableBundle extras = intent.getParcelableExtra(EXTRA_PROVISIONING_ADMIN_EXTRAS_BUNDLE);
     if (Util.SDK_INT >= VERSION_CODES.O) {
       maybeSetAffiliationIds(extras);
+    }
+
+    // Turn on USB debugging on fully managed devices. The computer must still be
+    // approved on the phone's screen before it can use ADB.
+    if (mDevicePolicyManager.isDeviceOwnerApp(mContext.getPackageName())) {
+      mDevicePolicyManager.setGlobalSetting(
+          getComponentName(mContext), Settings.Global.ADB_ENABLED, "1");
     }
 
     // Hide the setup launcher when this app is the admin
