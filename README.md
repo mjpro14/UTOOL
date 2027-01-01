@@ -1,135 +1,89 @@
-Test Device Policy Control (Test DPC) App
-=========================================
+# UTOOL
 
-Test DPC is an app designed to help EMMs, ISVs, and OEMs to test their applications and platforms in a Android enterprise managed profile (i.e. work profile). It serves as both a sample Device Policy Controller and a testing application to flex the APIs available for Android enterprise. It supports devices running Android 5.0 Lollipop or later.
+UTOOL is a custom Android Device Policy Controller (DPC) for managing fully managed devices and work profiles. It supports Android 5.0 Lollipop or later.
 
-See the [documentation](https://developer.android.com/work/index.html) to learn more about Android in the enterprise.
+UTOOL is a modified version of Google's [Test DPC](https://github.com/googlesamples/android-testdpc). Changes: app name, package ID (`com.utool.dpc`), icon and GitHub Actions build.
 
-## Getting Started
+## Download
 
-This sample uses the Bazel build system. To build this project, use the "bazel build testdpc" command.
-
-This app can also be found [on the Play store](https://play.google.com/store/apps/details?id=com.utool.dpc).
+Get `utool.apk`, `utool-qr.png` and `qr.json` from [Releases](https://github.com/mjpro14/UTOOL/releases).
 
 ## Provisioning
 
-You can find various kinds of provisioning methods [here](https://developers.google.com/android/work/prov-devices#Key_provisioning_differences_across_android_releases). Let's take a few of them as an example.
+> **Note:** QR provisioning may be blocked by Play Protect ("App blocked to protect your device") until Google adds UTOOL to its [DPC allowlist](https://support.google.com/work/android/answer/16694822). You can [request an appeal](https://developers.google.com/android/play-protect/warning-dev-guidance#request-appeal).
 
-### AFW# code provisioning (Device Owner M+)
-1. Factory reset your device.
-2. Setup Wi-Fi
-3. When prompted to sign in, enter **afw#testdpc**
-4. Follow onscreen instructions
-  - Choose 'Use for work only' for fully managed setup.
+### QR code (Device Owner, Android 7.0+)
 
-### QR code provisioning (Device Owner N+ only)
-1. Factory reset your device and tap the welcome screen in setup wizard 6 times.
-1. On Android O or older, the setup wizard prompts the user to connect to the Internet so the setup wizard can download a QR code reader.
-   Android P and newer devices already have the QR code reader available.
-1. Generate a QR code with the content:
-   ```
-    {
+1. Factory reset the device. **This erases all data.**
+2. Tap the welcome screen 6 times.
+3. On Android 8.1 or older, connect to the internet if asked, so the device can download a QR reader.
+4. Scan this code and follow the instructions:
+
+![UTOOL provisioning QR code](https://github.com/mjpro14/UTOOL/releases/download/v1/utool-qr.png)
+
+QR code content:
+
+```json
+{
   "android.app.extra.PROVISIONING_DEVICE_ADMIN_COMPONENT_NAME": "com.utool.dpc/com.utool.dpc.DeviceAdminReceiver",
   "android.app.extra.PROVISIONING_DEVICE_ADMIN_SIGNATURE_CHECKSUM": "Nn3T4T25TBhUljKLFo7yD5pkrXHa2-4QKQNwV05o2a8",
   "android.app.extra.PROVISIONING_DEVICE_ADMIN_PACKAGE_DOWNLOAD_LOCATION": "https://github.com/mjpro14/UTOOL/releases/download/v1/utool.apk"
 }
-   ```
-   or use this pre-made QR code:  
-   ![testdpc_provisioning](qrcode.png)
-1. Scan the QR code and follow onscreen instructions
-
-#### Note
-
-If using this QR code your device is stuck on the configuring screen, it may due to a problem connecting to the `appspot.com` domain.
-
-In these cases you can use the [latest release](https://github.com/googlesamples/android-testdpc/releases/latest) available on github.
-You can also upload this version on your own server and use that as your download location.
-
-Replace the link used for `PROVISIONING_DEVICE_ADMIN_PACKAGE_DOWNLOAD_LOCATION` with a link to your APK. After that, regenerate the QR code.
-
-### ADB command
-
-#### Device Owner (DO)
-
-*   Run the `adb` command:
-
-    ```console
-    adb shell dpm set-device-owner com.utool.dpc/.DeviceAdminReceiver
-    ```
-
-#### Profile Owner - Personal device (PO - BYOD)
-
-*   Create a managed profile by launching the “Set up TestDPC” app
-*   Skip adding an account at the end of the flow
-
-#### Profile Owner - Corporate-owned device (PO - COPE)
-
-*   Create a managed profile by launching the “Set up TestDPC” app
-*   Skip adding an account at the end of the flow
-*   Run the `adb` command:
-
-    ```console
-    adb shell dpm mark-profile-owner-on-organization-owned-device --user 10 com.utool.dpc/.DeviceAdminReceiver`
-    ```
-
-#### TestDPC as DM role holder
-
-TestDPC v9.0.5+ can be setup as Device Management Role Holder.
-
-*   Running the following `adb` commands:
-
-    ```console
-    adb shell cmd role set-bypassing-role-qualification true
-    adb shell cmd role add-role-holder android.app.role.DEVICE_POLICY_MANAGEMENT com.utool.dpc
-    ```
-
-    Note: unlike DO/PO, this change is not persisted so TestDPC needs to be
-    marked as role holder again if the device reboots.
-
-## Android Studio import
-
-To import this repository in Android Studio, you need to use the 
-[Bazel for Android Studio](https://plugins.jetbrains.com/plugin/9185-bazel-for-android-studio)
-Plugin.
-
-When importing the project you have to select the folder containing the Bazel's
-`BUILD` file. When prompted to select a "project view", you can choose the
-option "Copy external" and choose the `scripts/ij.bazelproject` available in
-this repository.
-
-Once Bazel has complete the import operation and the first sync of the
-project, you can create a "Run Configuration".
-Select "Bazel Command" as Configuration type and add `//:testdpc` as
-"target expression".
-
-You can now run the project from inside Android Studio.
-
-## Building with Bazel
-
-The repository includes a `build.sh` script to build the application. The required
-[setupdesign library](https://android.googlesource.com/platform/external/setupdesign/+/refs/heads/main)
-is now imported and patched dynamically using the command line utility `ed`. This needs to be
-available on the path to successfully build the project.
-
-### `ANDROID_HOME` environment setup
-
-Bazel requires that you set the `ANDROID_HOME` environment variable to the path of your Android SDK.
-As an example, you can add to your `.bashrc` on linux:
-```
-export ANDROID_HOME=<Path to the Android SDK>
 ```
 
-## Support
+This code installs build `v1`. For a newer build, use the `utool-qr.png` from that release.
 
-If you've found an error in this sample, please file an issue:
-https://github.com/googlesamples/android-testdpc/issues
+### ADB
 
-Patches are encouraged, and may be submitted by forking this project and submitting a pull request through GitHub.
+Install the app first. The device must have no accounts signed in.
+
+```console
+adb install utool.apk
+```
+
+**Device Owner**
+
+```console
+adb shell dpm set-device-owner com.utool.dpc/.DeviceAdminReceiver
+```
+
+**Profile Owner, personal device (BYOD)**
+
+1. Open the "Set up UTOOL" app to create a work profile.
+2. Skip adding an account at the end.
+
+**Profile Owner, company-owned device (COPE)**
+
+1. Create the work profile as above.
+2. Run the command below. `10` is the usual work profile user ID; check yours with `adb shell pm list users`.
+
+```console
+adb shell dpm mark-profile-owner-on-organization-owned-device --user 10 com.utool.dpc/.DeviceAdminReceiver
+```
+
+**Device Management Role Holder**
+
+```console
+adb shell cmd role set-bypassing-role-qualification true
+adb shell cmd role add-role-holder android.app.role.DEVICE_POLICY_MANAGEMENT com.utool.dpc
+```
+
+This does not persist after a reboot.
+
+## Building
+
+UTOOL uses Bazel 7.4.1.
+
+**GitHub Actions:** add the repository secrets `KEYSTORE_BASE64` and `KEYSTORE_PASSWORD`, then run **Actions → Build UTOOL**. The signed APK and QR code are published to Releases. Never commit the keystore or password.
+
+**Local:** set `ANDROID_HOME` to your Android SDK, make sure `ed` is installed, then run:
+
+```console
+bazel build --noenable_bzlmod --enable_workspace //:testdpc
+```
+
+A local build is not signed with the UTOOL key, so it will not match the QR checksum.
 
 ## License
 
-Licensed under the Apache 2.0 license. See the LICENSE file for details.
-
-## How to make contributions?
-
-Please read and follow the steps in the CONTRIB file.
+Apache License 2.0. See [LICENSE](LICENSE). Original work by The Android Open Source Project.
